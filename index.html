@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VirtusFlow Quiz</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .quiz-container {
+      width: 90%;
+      max-width: 450px;
+      background: #111;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      margin-bottom: 25px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #333;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      overflow: hidden;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #fff, #777);
+      transition: width 0.4s ease;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 25px;
+      animation: slideIn 0.8s ease;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      background: #ccc;
+    }
+
+    .cta {
+      background: linear-gradient(90deg, #fff, #888);
+      color: #000;
+      font-weight: 700;
+      text-transform: uppercase;
+      animation: pulse 1.5s infinite;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <h1 id="question">Você costuma planejar seu dia antes de começar?</h1>
+
+    <div id="buttons"></div>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "Você costuma planejar seu dia antes de começar?",
+        answers: ["Sim, anoto tudo pela manhã.", "Às vezes deixo fluir naturalmente.", "Não, costumo agir no impulso."]
+      },
+      {
+        question: "Como você costuma lidar com o estresse do dia a dia?",
+        answers: ["Medito ou respiro fundo.", "Desconto no trabalho.", "Acabo me sobrecarregando."]
+      },
+      {
+        question: "Você tem controle sobre seus gastos e finanças pessoais?",
+        answers: ["Sim, uso planilhas ou aplicativos.", "Mais ou menos, tento não exagerar.", "Não, gasto sem pensar muito."]
+      },
+      {
+        question: "Com que frequência reflete sobre suas metas e decisões?",
+        answers: ["Diariamente, é parte da minha rotina.", "De vez em quando, quando algo me preocupa.", "Quase nunca, só sigo o fluxo."]
+      },
+      {
+        question: "Você sente que está evoluindo como pessoa?",
+        answers: ["Sim, cada dia aprendo algo novo.", "Às vezes, mas sinto que posso melhorar.", "Ainda não encontrei meu ritmo."]
+      },
+      {
+        question: "Formulário completado!",
+        answers: []
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    const questionEl = document.getElementById("question");
+    const buttonsEl = document.getElementById("buttons");
+    const progressEl = document.getElementById("progress");
+
+    function loadQuestion() {
+      const currentData = quizData[currentQuestion];
+      questionEl.textContent = currentData.question;
+      buttonsEl.innerHTML = "";
+
+      currentData.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.classList.add("btn");
+        button.textContent = answer;
+        button.onclick = nextQuestion;
+        buttonsEl.appendChild(button);
+      });
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      updateQuiz();
+    }
+
+    function updateQuiz() {
+      progressEl.style.width = ((currentQuestion) / (quizData.length - 1)) * 100 + "%";
+
+      if (currentQuestion < quizData.length - 1) {
+        loadQuestion();
+      } else {
+        showFinalScreen();
+      }
+    }
+
+    function showFinalScreen() {
+      questionEl.textContent = "Formulário completado!";
+      buttonsEl.innerHTML = `
+        <a href="https://virtusflow-hero-spark.lovable.app" target="_blank">
+          <button class="btn cta">Prosseguir</button>
+        </a>
+      `;
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
